@@ -6084,3 +6084,57 @@ requestAnimationFrame(draw);
   addMaulanaBhashaniProfile();
 })();
 </script>
+
+
+<!-- Al-Beruni Hall: verified institutional and architectural profile -->
+
+<style>
+.al-beruni-hall-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.al-beruni-hall-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.al-beruni-hall-profile p,.al-beruni-hall-profile li{font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.al-beruni-hall-profile ul{margin:0 0 9px;padding-left:17px}
+.al-beruni-hall-profile li{margin:4px 0}
+.al-beruni-hall-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:11px}
+.al-beruni-hall-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=> {
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addAlBeruniHallProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['alberunihall','alberunihall'].includes(key))return;
+    if(panel.querySelector('.al-beruni-hall-profile'))return;
+    const section=document.createElement('section');
+    section.className='al-beruni-hall-profile';
+    section.innerHTML=`
+      <h3>Institutional, heritage & architectural record · Al-Beruni Hall</h3>
+      <p><strong>Official name:</strong> Al-Beruni Hall (আল-বেরুনী হল), a male residential hall of Jahangirnagar University in Savar, Dhaka. JU identifies it as the university's first student residence and describes it as an important part of the campus's early residential history.</p>
+      <ul>
+        <li><strong>Historical position:</strong> the first student residence established at Jahangirnagar University, according to the university's official hall history. The public page does not give a precise opening or first-occupancy date, so no exact founding year is asserted here.</li>
+        <li><strong>Architectural material character:</strong> JU identifies red ceramic brick as a distinctive feature of the hall's architecture. This is a material/visual description, not evidence of the full wall build-up or structural system.</li>
+        <li><strong>Campus role:</strong> a male student residence within JU's fully residential university system. The university's accommodation directory lists Al-Beruni Hall among its male halls.</li>
+        <li><strong>Historical context:</strong> a 2004 Daily Star report describes Al-Beruni Hall among the early residential buildings constructed in the 1970s. Because the article gives a broad construction-period statement for multiple halls, it does not establish a precise completion date for this hall.</li>
+        <li><strong>Published facilities data:</strong> the current JU facilities page says that no facilities have yet been listed in its online directory. This is a website-data gap and must not be interpreted as proof that the physical hall has no facilities.</li>
+        <li><strong>Current directory contact:</strong> the current JU development portal lists Dr. Aminur Rahman Khan as Provost, with aminur@juniv.edu and +8801817537294. Administrative assignments and contact details can change; verify them on the live hall portal before operational use.</li>
+        <li><strong>Official address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+      </ul>
+      <p><strong>3D modelling and evidence boundary:</strong> the sources reviewed do not provide a verified measured site plan, building footprint dimensions, floor count, elevations, sections, structural grid, floor-to-floor heights, room schedule, façade bay spacing, window/door modules, stair positions, roof geometry or construction-phase drawings. The red ceramic-brick description alone cannot establish these details. Preserve the existing mapped footprint, coordinates and model geometry; do not invent dimensions or extensions. Any future façade refinement should be based on dated photographs, verified imagery or a measured survey and labelled approximate until checked.</p>
+      <div class="profile-sources">
+        <a href="https://development.juniv.edu/campus-life/halls/al-beruni-hall/about" target="_blank" rel="noopener">JU · Official hall history and architectural description</a>
+        <a href="https://development.juniv.edu/campus-life/halls/al-beruni-hall/facilities" target="_blank" rel="noopener">JU · Facilities directory</a>
+        <a href="https://development.juniv.edu/campus-life/halls/al-beruni-hall/administration" target="_blank" rel="noopener">JU · Current administration directory</a>
+        <a href="https://development.juniv.edu/campus-life/halls/al-beruni-hall/contact" target="_blank" rel="noopener">JU · Contact and campus location</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">JU · Student accommodation directory</a>
+        <a href="https://www.thedailystar.net/2005/07/17/d50717060167.htm" target="_blank" rel="noopener">The Daily Star · Historical report on early hall buildings</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addAlBeruniHallProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addAlBeruniHallProfile();
+})();
+</script>
