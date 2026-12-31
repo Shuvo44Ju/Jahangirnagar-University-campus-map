@@ -5983,3 +5983,53 @@ requestAnimationFrame(draw);
   addBegumSufiaKamalProfile();
 })();
 </script>
+
+
+<!-- Maulana Bhashani Hall: verified institutional profile -->
+<style>
+.maulana-bhashani-hall-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.maulana-bhashani-hall-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.maulana-bhashani-hall-profile p,.maulana-bhashani-hall-profile li{font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.maulana-bhashani-hall-profile ul{margin:0 0 9px;padding-left:17px}
+.maulana-bhashani-hall-profile li{margin:4px 0}
+.maulana-bhashani-hall-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
+.maulana-bhashani-hall-profile a{font-size:12px;color:var(--accent,#3978c5)}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addMaulanaBhashaniProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['maulanabhashanihall','mowlanabhashanihall'].includes(key))return;
+    if(panel.querySelector('.maulana-bhashani-hall-profile'))return;
+    const section=document.createElement('section');
+    section.className='maulana-bhashani-hall-profile';
+    section.innerHTML=`
+      <h3>Institutional, residential & heritage record · Maulana Bhashani Hall</h3>
+      <p><strong>Official name:</strong> Maulana Bhashani Hall (মাওলানা ভাসানী হল), a male residential hall of Jahangirnagar University, Savar, Dhaka. It is named after Maulana Abdul Hamid Khan Bhashani, the Bengali political leader.</p>
+      <ul>
+        <li><strong>Established:</strong> 1992, according to JU's current official hall portal.</li>
+        <li><strong>Published room inventory:</strong> 700 rooms. JU does not publish a seat-capacity figure on the current hall profile; room count must not be presented as bed or student capacity.</li>
+        <li><strong>Residential role:</strong> student accommodation within JU's residential campus.</li>
+        <li><strong>Official address:</strong> Jahangirnagar University Campus, Savar, Dhaka.</li>
+        <li><strong>Published hall contact:</strong> kjaman@juniv.edu · +880 1711-190907, as displayed on the current JU hall contact page.</li>
+        <li><strong>Current provost listing:</strong> Dr. Md. Kamrujjaman. Office-holder details can change and should be checked against the live hall directory.</li>
+        <li><strong>Facilities directory:</strong> the current online facilities page says no facilities are listed yet. This is a website publication gap, not evidence that the physical hall has no facilities.</li>
+      </ul>
+      <p><strong>Spatial reference:</strong> a third-party campus GIS page places the hall in the central academic zone and reports a surveyed footprint of about 1.1 acres at 23.88035° N, 90.26351° E. Treat this as a secondary mapping reference, not a substitute for JU survey data or a measured building footprint.</p>
+      <p><strong>3D accuracy boundary:</strong> the official records reviewed do not provide verified floor count, storey heights, structural grid, elevations, room-by-room layout, façade dimensions or roof geometry. Preserve the current mapped geometry unless it is independently checked against dated photographs, authoritative drawings or a site survey. Do not infer building dimensions from the 1992 establishment date or the 1.1-acre GIS footprint.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/maulana-bhashani-hall/about" target="_blank" rel="noopener">JU · Hall history and room inventory</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/maulana-bhashani-hall/contact" target="_blank" rel="noopener">JU · Contact and location</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/maulana-bhashani-hall/facilities" target="_blank" rel="noopener">JU · Facilities directory</a>
+        <a href="https://visually-ju.vercel.app/places/maulana-bhashani-hall" target="_blank" rel="noopener">Secondary GIS · footprint and coordinates</a>
+      </div>`;
+    panel.appendChild(section);
+  };
+  new MutationObserver(addMaulanaBhashaniProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addMaulanaBhashaniProfile();
+})();
+</script>
