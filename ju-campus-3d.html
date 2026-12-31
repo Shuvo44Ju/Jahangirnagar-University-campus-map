@@ -5387,3 +5387,53 @@ requestAnimationFrame(draw);
   addPritilataProfile();
 })();
 </script>
+
+
+<style>
+.begum-khaleda-zia-heritage-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.begum-khaleda-zia-heritage-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.begum-khaleda-zia-heritage-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.begum-khaleda-zia-heritage-profile ul{margin:0 0 9px;padding-left:17px}
+.begum-khaleda-zia-heritage-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.begum-khaleda-zia-heritage-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.begum-khaleda-zia-heritage-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addBegumKhaledaZiaProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z]/g,'');
+    if(key!=='begumkhaledaziahall')return;
+    if(panel.querySelector('.begum-khaleda-zia-heritage-profile'))return;
+    const section=document.createElement('section');
+    section.className='begum-khaleda-zia-heritage-profile';
+    section.innerHTML=`
+      <h3>Institutional, architectural & residential record · Begum Khaleda Zia Hall</h3>
+      <p>Jahangirnagar University's official hall portal states that Begum Khaleda Zia Hall was founded in 2004 during the expansion of female residential capacity. It was named after former Prime Minister Begum Khaleda Zia, who formally inaugurated the residential complex. The hall forms part of JU's fully residential campus in Savar.</p>
+      <ul>
+        <li><strong>Established:</strong> 2004, according to the current official hall history.</li>
+        <li><strong>Residential role:</strong> female student accommodation within Jahangirnagar University's residential hall system.</li>
+        <li><strong>Architectural character recorded by JU:</strong> red-brick architectural aesthetic, set among landscaped and botanical campus surroundings. The official gallery caption also identifies a red-brick residential façade and green courtyard.</li>
+        <li><strong>Published accommodation figures:</strong> the current hall portal displays 185 rooms and 750 seats, with 750 residential students. These are portal-published figures, not a live independently audited occupancy count.</li>
+        <li><strong>Dining:</strong> the portal describes a hall dining room and canteen serving daily meals; its page lists the dining block on the ground floor.</li>
+        <li><strong>Study facilities:</strong> a reading room and library with reference books, newspapers, periodicals and reading desks are listed by the university.</li>
+        <li><strong>Recreation:</strong> the portal lists a common room and indoor games, including table tennis, carrom and chess.</li>
+        <li><strong>Connectivity:</strong> campus Wi-Fi coverage is described for residential rooms and common areas.</li>
+        <li><strong>Administration:</strong> the current official portal identifies Dr. Md. Manzoor Elahee as Provost. Personnel and facility listings can change.</li>
+        <li><strong>Official address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+      </ul>
+      <p><strong>Architectural verification boundary:</strong> the public hall page and gallery provide broad visual/contextual descriptions, not measured architectural documentation. Exact footprint, length and width, storey count, floor-to-floor heights, structural grid, façade bay spacing, window and door dimensions, stair positions, roof form, orientation and construction phases remain unverified. The current 3D building geometry must not be described as surveyed or dimensionally accurate until checked against reliable map footprints, dated photographs, drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/begum-khaleda-zia-hall" target="_blank" rel="noopener">Official JU · Hall history, facilities & photo gallery</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/begum-khaleda-zia-hall/contact" target="_blank" rel="noopener">Official JU · Contact & location</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">Official JU · Residential accommodation system</a>
+      </div>`;
+    panel.appendChild(section);
+  };
+  new MutationObserver(addBegumKhaledaZiaProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addBegumKhaledaZiaProfile();
+})();
+</script>
