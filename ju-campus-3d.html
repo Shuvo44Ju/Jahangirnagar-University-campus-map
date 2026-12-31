@@ -5339,6 +5339,51 @@ requestAnimationFrame(draw);
   addRafiqJabbarProfile();
 })();
 </script>
+
+<style>
+.nawab-salimullah-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.nawab-salimullah-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.nawab-salimullah-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.nawab-salimullah-profile ul{margin:0 0 9px;padding-left:17px}
+.nawab-salimullah-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.nawab-salimullah-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.nawab-salimullah-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=> {
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addNawabSalimullahProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['nawabsalimullahhall','nawabsalimullah'].includes(key))return;
+    if(panel.querySelector('.nawab-salimullah-profile'))return;
+    const section=document.createElement('section');
+    section.className='nawab-salimullah-profile';
+    section.innerHTML=`
+      <h3>Institutional history, residential role & building record · Nawab Salimullah Hall</h3>
+      <p><strong>Current official name:</strong> Nawab Salimullah Hall (নবাব সলিমুল্লাহ হল), a male residential hall of Jahangirnagar University at Savar, Dhaka. The hall's current JU profile describes it as a modern residence intended to support students' academic and wider campus life.</p>
+      <ul>
+        <li><strong>Name change:</strong> the hall was previously known as Sheikh Russell Hall. JU's Syndicate approved the new name, Nawab Salimullah Hall, on 4 December 2025; the change was publicly confirmed on 5 December 2025.</li>
+        <li><strong>Building scale:</strong> contemporaneous reporting on the renaming described the former Sheikh Russell Hall as a newly built 10-storey male dormitory. This is a published storey count, not a measured survey of floor heights or roof level.</li>
+        <li><strong>Published accommodation capacity:</strong> the current official JU hall page states an approximate capacity of 1,000 students. Treat this as the university's published capacity, not a live occupancy figure.</li>
+        <li><strong>Residential function:</strong> male student accommodation within JU's fully residential campus system. The official page describes an environment intended to support academic work, co-curricular participation and residential community life.</li>
+        <li><strong>Administration:</strong> the current official hall page lists Dr. Md. Shafiqul Islam, Department of Physics, as Provost. Names and contact information can change; consult the live directory for current details.</li>
+      </ul>
+      <p><strong>3D modelling and evidence boundary:</strong> public sources reviewed for this profile do not provide an as-built floor plan, surveyed footprint dimensions, elevations, sections, structural grid, floor-to-floor heights, façade module schedule, stair/lift core locations or roof details. Do not derive these measurements from the 10-storey description. Preserve the existing campus placement and building mesh; label unverified geometry as approximate until calibrated against current photographs, approved drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.juniv.edu/hall/nawab-salimullah-hall" target="_blank" rel="noopener">JU · Official Nawab Salimullah Hall profile</a>
+        <a href="https://www.tbsnews.net/bangladesh/education/jahangirnagar-university-renames-4-halls-previously-named-after-sheikh-family" target="_blank" rel="noopener">The Business Standard · Hall renaming and 10-storey building report</a>
+        <a href="https://www.bssnews.net/news/338942" target="_blank" rel="noopener">BSS · Officially reported hall renaming, 5 December 2025</a>
+      </div>`;
+    panel.appendChild(section);
+  };
+  new MutationObserver(addNawabSalimullahProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addNawabSalimullahProfile();
+})();
+</script>
+
 </body>
 </html>
 
