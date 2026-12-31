@@ -5488,3 +5488,52 @@ requestAnimationFrame(draw);
   addJuly24JagoroniProfile();
 })();
 </script>
+
+
+<style>
+.begum-sufia-kamal-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.begum-sufia-kamal-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.begum-sufia-kamal-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.begum-sufia-kamal-profile ul{margin:0 0 9px;padding-left:17px}
+.begum-sufia-kamal-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.begum-sufia-kamal-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.begum-sufia-kamal-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addBegumSufiaKamalProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['begumsufiakamalhall','begumsufiakamal'].includes(key))return;
+    if(panel.querySelector('.begum-sufia-kamal-profile'))return;
+    const section=document.createElement('section');
+    section.className='begum-sufia-kamal-profile';
+    section.innerHTML=`
+      <h3>Institutional, residential & architectural record · Begum Sufia Kamal Hall</h3>
+      <p>Begum Sufia Kamal Hall is a female residential hall of Jahangirnagar University, named after the Bengali poet, writer and women's-rights activist Begum Sufia Kamal. The university's current hall portal records its establishment in 2012.</p>
+      <ul>
+        <li><strong>Established:</strong> 2012, according to JU's current official hall history.</li>
+        <li><strong>Residential function:</strong> accommodation for female students within JU's fully residential campus system.</li>
+        <li><strong>Building height:</strong> the university's legacy hall page describes it as a five-storey building.</li>
+        <li><strong>Published capacity:</strong> the legacy official JU page states 520 seats; the newer hall portal currently displays 750 rooms and does not publish a seat count. These are different page records and should not be treated as a confirmed current capacity without clarification from the Hall Office.</li>
+        <li><strong>Current directory entry:</strong> the new JU hall portal lists Reza Mohammad Arif as Provost, while another official JU hall page carries a different older listing. Personnel details are time-sensitive; confirm with the Hall Office before treating a name as current.</li>
+        <li><strong>Facilities data:</strong> the new portal currently says detailed facilities have not yet been published. No room-by-room or service inventory is asserted here.</li>
+        <li><strong>Architectural verification boundary:</strong> no verified measured floor plan, elevation, section, footprint dimensions, floor-to-floor heights, structural grid, window schedule, stair geometry or roof survey was located in the cited official pages. The five-storey description is not sufficient to reconstruct exact geometry.</li>
+      </ul>
+      <p><strong>3D modelling rule:</strong> retain the existing mapped building footprint and placement. Do not infer façade rhythm, balcony positions, window counts, exact dimensions or structural details from the storey count alone. Mark any geometry derived from visual estimation as approximate until checked against measured drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/begum-sufia-kamal-hall/about" target="_blank" rel="noopener">JU · Official history and establishment year</a>
+        <a href="https://development.juniv.edu/campus-life/halls/begum-sufia-kamal-hall" target="_blank" rel="noopener">JU · Current hall portal and facilities status</a>
+        <a href="https://www.juniv.edu/public/index.php/hall/begum-sufia-kamal-hall" target="_blank" rel="noopener">JU · Legacy hall page and five-storey description</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addBegumSufiaKamalProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addBegumSufiaKamalProfile();
+})();
+</script>
