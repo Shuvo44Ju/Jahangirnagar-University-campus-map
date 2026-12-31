@@ -5294,3 +5294,49 @@ requestAnimationFrame(draw);
 
 </body>
 </html>
+
+
+<style>
+.nawab-faizunnesa-heritage-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.nawab-faizunnesa-heritage-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.nawab-faizunnesa-heritage-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.nawab-faizunnesa-heritage-profile ul{margin:0 0 9px;padding-left:17px}
+.nawab-faizunnesa-heritage-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.nawab-faizunnesa-heritage-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.nawab-faizunnesa-heritage-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addNawabFaizunnesaProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z]/g,'');
+    if(!['nawabfaizunessahall','nawabfaizunnesahall'].includes(key))return;
+    if(panel.querySelector('.nawab-faizunnesa-heritage-profile'))return;
+    const section=document.createElement('section');
+    section.className='nawab-faizunnesa-heritage-profile';
+    section.innerHTML=`
+      <h3>Institutional & heritage profile · Nawab Faizunnesa Hall</h3>
+      <p>Jahangirnagar University's published hall profile identifies Nawab Faizunnesa Hall as one of its oldest residences for female students. The university records its establishment in 1978 and links its name to a renowned woman zamindar and educationist of the British era in Bengal.</p>
+      <ul>
+        <li><strong>Established:</strong> 1978, according to the university's hall profile.</li>
+        <li><strong>Campus role:</strong> an early female-student residential hall within JU's fully residential campus.</li>
+        <li><strong>Namesake:</strong> Nawab Faizunnesa, described by JU as a prominent female zamindar and educationist of the British period.</li>
+        <li><strong>Published residential context:</strong> the hall's university profile states that it houses more than 300 students; this is the page's published figure, not a live occupancy count.</li>
+        <li><strong>Administration:</strong> JU's accommodation framework describes each hall as having its own administration headed by a Provost.</li>
+        <li><strong>Official campus address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+      </ul>
+      <p><strong>Architectural evidence status:</strong> the public official pages reviewed establish the hall's institutional history and location but do not provide measured drawings or a building survey. Footprint, dimensions, storey count, structural grid, façade rhythm, roof form, orientation and later extensions therefore remain unverified. The current 3D geometry should be treated as a visual representation, not measured documentation.</p>
+      <div class="profile-sources">
+        <a href="https://www.juniv.edu/public/hall/nawab-faizunnesa-hall" target="_blank" rel="noopener">Official JU · Nawab Faizunnesa Hall profile</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">Official JU · Student accommodation framework</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/nawab-faizunnesa-hall/contact" target="_blank" rel="noopener">Official JU · Hall contact & location</a>
+      </div>`;
+    panel.appendChild(section);
+  };
+  new MutationObserver(addNawabFaizunnesaProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addNawabFaizunnesaProfile();
+})();
+</script>
