@@ -5690,3 +5690,54 @@ requestAnimationFrame(draw);
   addBegumKhaledaZiaProfile();
 })();
 </script>
+
+
+<style>
+.afm-kamaluddin-hall-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.afm-kamaluddin-hall-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.afm-kamaluddin-hall-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.afm-kamaluddin-hall-profile ul{margin:0 0 9px;padding-left:17px}
+.afm-kamaluddin-hall-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.afm-kamaluddin-hall-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.afm-kamaluddin-hall-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addAfmKamaluddinProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['afmkamaluddinhall','afmkamaluddin'].includes(key))return;
+    if(panel.querySelector('.afm-kamaluddin-hall-profile'))return;
+    const section=document.createElement('section');
+    section.className='afm-kamaluddin-hall-profile';
+    section.innerHTML=`
+      <h3>Institutional, residential & architectural record · A F M Kamaluddin Hall</h3>
+      <p><strong>Official name:</strong> A F M Kamaluddin Hall (আ ফ ম কামালউদ্দিন হল), a male student residential hall of Jahangirnagar University, Savar, Dhaka. The university's current hall portal records its establishment in 1986.</p>
+      <ul>
+        <li><strong>Established:</strong> 1986, according to the current official JU hall history page.</li>
+        <li><strong>Published room inventory:</strong> 600 rooms on the current JU hall portal. This is a room count, not a verified bed count, seat capacity or current resident population.</li>
+        <li><strong>Seat capacity:</strong> not published on the current hall page. No seat figure is inferred from the room inventory.</li>
+        <li><strong>Residential function:</strong> male student accommodation within JU's fully residential campus system.</li>
+        <li><strong>Current Provost listing:</strong> the official hall portal names Dr. A. K. M. Rashidul Alam, Department of Environmental Sciences. Personnel assignments are time-sensitive; confirm with the Hall Office before operational use.</li>
+        <li><strong>Official contact:</strong> rashidul@juniv.edu; +880 1711-489789, as displayed on the current hall contact page.</li>
+        <li><strong>Published facilities:</strong> the official facilities page currently says no facilities have been listed. This describes the online directory's publication status, not proof that the physical hall lacks facilities.</li>
+      </ul>
+      <p><strong>Architectural evidence boundary:</strong> the public official records reviewed do not provide a measured floor plan, elevation, section, verified footprint dimensions, storey count, floor-to-floor heights, structural grid, façade-bay spacing, window schedule, stair geometry or roof survey. The 1986 establishment date does not establish the age of every visible block or later extension. Preserve the existing mapped footprint and coordinates in this profile-only update. Do not invent building dimensions, floor count or façade details; label any geometry estimated from imagery as approximate until checked against dated photographs, authoritative drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/a-f-m-kamaluddin-hall/about" target="_blank" rel="noopener">JU · Official hall history and room inventory</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/a-f-m-kamaluddin-hall/administration" target="_blank" rel="noopener">JU · Provost and administration directory</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/a-f-m-kamaluddin-hall/contact" target="_blank" rel="noopener">JU · Hall contact and campus location</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/a-f-m-kamaluddin-hall/facilities" target="_blank" rel="noopener">JU · Published facilities status</a>
+        <a href="https://www.juniv.edu/facility/29" target="_blank" rel="noopener">JU · Official campus accommodation directory</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addAfmKamaluddinProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addAfmKamaluddinProfile();
+})();
+</script>
