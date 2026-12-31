@@ -5437,3 +5437,54 @@ requestAnimationFrame(draw);
   addBegumKhaledaZiaProfile();
 })();
 </script>
+
+
+<style>
+.july24-jagoroni-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.july24-jagoroni-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.july24-jagoroni-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.july24-jagoroni-profile ul{margin:0 0 9px;padding-left:17px}
+.july24-jagoroni-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.july24-jagoroni-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.july24-jagoroni-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addJuly24JagoroniProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    const accepted=['sheikhhasinahall','july24jagoronihall','july2424jagoronihall','julychobbishjagoronihall'];
+    if(!accepted.includes(key))return;
+    if(panel.querySelector('.july24-jagoroni-profile'))return;
+    const section=document.createElement('section');
+    section.className='july24-jagoroni-profile';
+    section.innerHTML=`
+      <h3>Institutional, architectural & name-history record · July-24 Jagoroni Hall</h3>
+      <p><strong>Current name:</strong> July-24 Jagoroni Hall (also reported in English as July 24 Jagarani / July Chobbish Jagoroni Hall). <strong>Former name:</strong> Sheikh Hasina Hall. Jahangirnagar University's Syndicate approved the renaming on 4 December 2025; the decision was publicly confirmed on 5 December 2025. The former name is retained here only as a searchable historical alias so the existing campus-map building record remains findable.</p>
+      <ul>
+        <li><strong>Institutional category:</strong> female residential hall of Jahangirnagar University, Savar, Dhaka, Bangladesh.</li>
+        <li><strong>Opening:</strong> inaugurated on 11 June 2014 by Education Minister Nurul Islam Nahid; contemporary reporting said residents were expected to move in from 15 June 2014.</li>
+        <li><strong>Documented building form:</strong> a five-storey women's residence, as described in contemporaneous inauguration coverage. This is a reported storey count, not a fresh measured survey of the current structure.</li>
+        <li><strong>Original accommodation capacity:</strong> 648 seats were reported at inauguration in 2014. Do not treat this historic figure as current occupancy or current official capacity.</li>
+        <li><strong>Construction record:</strong> contemporary reporting described a construction cost of Tk 153 million and a construction period of approximately one and a half years.</li>
+        <li><strong>Current university directory:</strong> the JU hall page lists Muhammad Tareq Chowdhury, Department of Philosophy, as Provost. Personnel details may change.</li>
+        <li><strong>Map-data boundary:</strong> no verified measured plan, elevation, section, footprint dimensions, floor-to-floor heights, structural grid, window schedule, stair geometry or roof survey was located in the cited public sources. These must remain unmodelled or explicitly marked approximate until measured evidence is available.</li>
+      </ul>
+      <p><strong>Modelling rule:</strong> keep the existing mapped footprint and coordinates unchanged in this profile-only update. Do not infer façade bays, balcony positions, exact window spacing or floor heights from the five-storey description alone.</p>
+      <div class="profile-sources">
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">JU · Student accommodation directory</a>
+        <a href="https://development.juniv.edu/hall/sheikh-hasina-hall" target="_blank" rel="noopener">JU · Hall directory record (legacy page)</a>
+        <a href="https://www.bssnews.net/news/338942" target="_blank" rel="noopener">BSS · Syndicate-approved renaming, 5 Dec 2025</a>
+        <a href="https://www.dhakatribune.com/bangladesh/education/67886/nahid-inaugurates-ju-dormitory" target="_blank" rel="noopener">Dhaka Tribune · Inauguration and original building details, 12 Jun 2014</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addJuly24JagoroniProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addJuly24JagoroniProfile();
+})();
+</script>
