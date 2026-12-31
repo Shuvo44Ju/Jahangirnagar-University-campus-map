@@ -5741,3 +5741,53 @@ requestAnimationFrame(draw);
   addAfmKamaluddinProfile();
 })();
 </script>
+
+
+<style>
+.shaheed-salam-barkat-hall-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.shaheed-salam-barkat-hall-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.shaheed-salam-barkat-hall-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.shaheed-salam-barkat-hall-profile ul{margin:0 0 9px;padding-left:17px}
+.shaheed-salam-barkat-hall-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.shaheed-salam-barkat-hall-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.shaheed-salam-barkat-hall-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addShaheedSalamBarkatProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['shaheedsalambarkathall','salam-barkathall'].includes(key))return;
+    if(panel.querySelector('.shaheed-salam-barkat-hall-profile'))return;
+    const section=document.createElement('section');
+    section.className='shaheed-salam-barkat-hall-profile';
+    section.innerHTML=`
+      <h3>Institutional, language-movement heritage & architectural record · Shaheed Salam-Barkat Hall</h3>
+      <p><strong>Official name:</strong> Shaheed Salam-Barkat Hall (শহীদ সালাম-বরকত হল), a male residential hall of Jahangirnagar University, Savar, Dhaka. The name commemorates language-movement martyrs Abdus Salam and Abul Barkat.</p>
+      <ul>
+        <li><strong>Established:</strong> 1982, according to the current official JU hall portal.</li>
+        <li><strong>Residential function:</strong> male student accommodation within JU's fully residential campus system.</li>
+        <li><strong>Published room inventory:</strong> 650 rooms on the current JU hall portal. This is the portal's room count, not a verified number of beds, seats or current residents.</li>
+        <li><strong>Seat capacity:</strong> the current hall page does not publish a seat count; no capacity is inferred from the room inventory.</li>
+        <li><strong>Provost listing:</strong> the current official portal names Dr. Md. Abdul Halim. Personnel assignments are time-sensitive and should be checked with the Hall Office before operational use.</li>
+        <li><strong>Published contact:</strong> mahalim21@juniv.edu and 01717441833, as displayed on the current hall portal.</li>
+        <li><strong>Facilities publication status:</strong> the hall's current facilities page says that facilities information will appear once published. This is a gap in the online record, not evidence that the physical hall lacks facilities.</li>
+      </ul>
+      <p><strong>Architectural evidence boundary:</strong> the public official record reviewed does not provide a measured floor plan, elevation, section, surveyed footprint dimensions, storey count, floor-to-floor heights, structural grid, façade-bay spacing, window schedule, stair geometry or roof survey. Preserve the existing mapped footprint and coordinates in this profile-only update. Do not derive exact dimensions or façade geometry from the establishment year, room count or generic hall description. Mark any geometry estimated from imagery as approximate until verified against dated photographs, authoritative drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/shaheed-salam-barkat-hall" target="_blank" rel="noopener">JU · Official hall history, Provost and room inventory</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/shaheed-salam-barkat-hall/facilities" target="_blank" rel="noopener">JU · Published facilities status</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/shaheed-salam-barkat-hall/contact" target="_blank" rel="noopener">JU · Hall contact and campus location</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">JU · Student accommodation directory</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addShaheedSalamBarkatProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addShaheedSalamBarkatProfile();
+})();
+</script>
