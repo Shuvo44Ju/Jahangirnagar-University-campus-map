@@ -5537,3 +5537,51 @@ requestAnimationFrame(draw);
   addBegumSufiaKamalProfile();
 })();
 </script>
+
+
+<style>
+.fazilatunnesa-hall-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.fazilatunnesa-hall-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.fazilatunnesa-hall-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.fazilatunnesa-hall-profile ul{margin:0 0 9px;padding-left:17px}
+.fazilatunnesa-hall-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.fazilatunnesa-hall-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.fazilatunnesa-hall-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addFazilatunnesaProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z]/g,'');
+    if(key!=='fazilatunnesahall')return;
+    if(panel.querySelector('.fazilatunnesa-hall-profile'))return;
+    const section=document.createElement('section');
+    section.className='fazilatunnesa-hall-profile';
+    section.innerHTML=`
+      <h3>Institutional, residential & architectural record · Fazilatunnesa Hall</h3>
+      <p>Fazilatunnesa Hall is listed by Jahangirnagar University as a female residential hall on its Savar campus. The university's current hall directory identifies the hall separately from the other women's residences. Its public pages provide contact and administration information, but the accessible official history page does not publish a verified establishment year or a detailed architectural account.</p>
+      <ul>
+        <li><strong>Institutional category:</strong> female student residential hall, Jahangirnagar University.</li>
+        <li><strong>Official campus address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+        <li><strong>Current hall contact listing:</strong> the university's contact page lists the Provost Office telephone as +880 1715-094046 and email as tamalikashammi@juniv.edu.</li>
+        <li><strong>Directory administration:</strong> the current official portal names Tamalika Sultana as Provost. Staff assignments are time-sensitive and should be rechecked against the Hall Office.</li>
+        <li><strong>Published capacity and facilities:</strong> the official pages reviewed do not provide a sufficiently consistent, verified room/seat count or a dependable facility inventory. No capacity figure is asserted here.</li>
+      </ul>
+      <p><strong>Architectural verification boundary:</strong> no measured floor plan, elevation, section, surveyed footprint dimensions, floor-to-floor heights, structural grid, façade bay spacing, window schedule, stair layout or roof survey was found in the cited public records. The existing 3D footprint and geometry must therefore remain classified as unverified until checked against authoritative GIS/building drawings, dated photographs or a site survey. This profile update does not change the model geometry or coordinates.</p>
+      <div class="profile-sources">
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">Official JU · Residential hall directory</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/fazilatunnesa-hall/contact" target="_blank" rel="noopener">Official JU · Fazilatunnesa Hall contact & location</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/fazilatunnesa-hall/administration" target="_blank" rel="noopener">Official JU · Hall administration</a>
+        <a href="https://www.juniv.edu/hall/fazilatunnesa-hall" target="_blank" rel="noopener">Official JU · Hall directory page</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addFazilatunnesaProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addFazilatunnesaProfile();
+})();
+</script>
