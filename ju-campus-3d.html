@@ -5292,6 +5292,53 @@ requestAnimationFrame(draw);
 })();
 </script>
 
+
+<style>
+.shaheed-rafiq-jabbar-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.shaheed-rafiq-jabbar-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.shaheed-rafiq-jabbar-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.shaheed-rafiq-jabbar-profile ul{margin:0 0 9px;padding-left:17px}
+.shaheed-rafiq-jabbar-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.shaheed-rafiq-jabbar-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.shaheed-rafiq-jabbar-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addRafiqJabbarProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z]/g,'');
+    if(!['shaheedrafiqjabbahall','rafiqjabbahall','shaheedrafiquejabbahall'].includes(key))return;
+    if(panel.querySelector('.shaheed-rafiq-jabbar-profile'))return;
+    const section=document.createElement('section');
+    section.className='shaheed-rafiq-jabbar-profile';
+    section.innerHTML=`
+      <h3>Language Movement heritage, institutional history & building record · Shaheed Rafiq-Jabbar Hall</h3>
+      <p>Shaheed Rafiq-Jabbar Hall (শহীদ রফিক-জব্বার হল) is a male residential hall of Jahangirnagar University at Savar, Dhaka. Its name commemorates language-movement martyrs Abdur Rafiq and Abdul Jabbar, linking the hall's identity to the history of the 1952 Language Movement.</p>
+      <ul>
+        <li><strong>Inauguration:</strong> 4 December 2010, reported by BSS and reproduced by The Financial Express. The report describes the hall as newly inaugurated for male students.</li>
+        <li><strong>Historical accommodation figure:</strong> the 2010 inauguration report stated accommodation for 640 students. This is a historical published figure, not a verified current seat count or occupancy figure.</li>
+        <li><strong>Later development record:</strong> a UGC/IMED project progress document for 2023–24 included vertical extension of the hall's third and fourth floors. That project entry records planned development scope; it does not by itself confirm completion or the present building height.</li>
+        <li><strong>Current official directory:</strong> JU's hall portal lists the hall at Jahangirnagar University Campus, Savar, Dhaka, and publishes the Provost Office contact email. Personnel and contact details can change; use the live directory before operational contact.</li>
+        <li><strong>Published facilities status:</strong> the current JU development portal says no specialized facilities are listed yet. This is a gap in the online directory, not evidence that the physical hall has no facilities.</li>
+      </ul>
+      <p><strong>3D modelling and evidence boundary:</strong> the sources above do not provide a verified footprint, measured length or width, floor-to-floor height, structural grid, façade bay spacing, window schedule, stair/lift core positions or roof dimensions. The 2023–24 extension entry must not be treated as proof that the extension was completed. Keep the existing hall mesh unchanged until current dated photographs, as-built drawings or a site survey confirm the present configuration. Any visual reconstruction should be labelled approximate and separated from measured geometry.</p>
+      <div class="profile-sources">
+        <a href="https://www.juniv.edu/public/hall/shaheed-rafiq-jabbar-hall" target="_blank" rel="noopener">JU · Official hall directory</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/shaheed-rafiq-jabbar-hall/facilities" target="_blank" rel="noopener">JU · Facilities and published information status</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/shaheed-rafiq-jabbar-hall/contact" target="_blank" rel="noopener">JU · Contact and campus location</a>
+        <a href="https://today.thefinancialexpress.com.bd/print/shaheed-rafique-jabbar-hall-inaugurated-at-ju" target="_blank" rel="noopener">The Financial Express / BSS · 2010 inauguration report</a>
+        <a href="https://upms.ugc.gov.bd/uploads/imed/6592358ee7ddb1704080782.pdf#page=1" target="_blank" rel="noopener">UGC / IMED · 2023–24 development progress document</a>
+      </div>`;
+    panel.appendChild(section);
+  };
+  new MutationObserver(addRafiqJabbarProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addRafiqJabbarProfile();
+})();
+</script>
 </body>
 </html>
 
