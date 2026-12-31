@@ -5087,5 +5087,45 @@ const draw=t=>{requestAnimationFrame(draw);const dt=Math.min(.05,(t-last)/1000);
 requestAnimationFrame(draw);
 })();
 </script>
+
+<style>
+.mmh-architecture-card{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.mmh-architecture-card h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.mmh-architecture-card p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.mmh-architecture-card ul{margin:0 0 9px;padding-left:17px}
+.mmh-architecture-card li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.mmh-architecture-card .mmh-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.mmh-architecture-card a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addMMHProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title||!/^mir\\s+mosharraf\\s+hossain\\s+hall$/i.test(title.textContent.trim()))return;
+    if(panel.querySelector('.mmh-architecture-card'))return;
+    const section=document.createElement('section');
+    section.className='mmh-architecture-card';
+    section.innerHTML=`
+      <h3>Architectural profile · Mir Mosharraf Hossain Hall</h3>
+      <p>The hall is a landmark work by architect Muzharul Islam. Its documented plan is butterfly-shaped, organized as two wings around landscaped triangular courtyards.</p>
+      <ul>
+        <li><strong>Plan:</strong> two wings identified as A (south) and B (north), with triangular garden courts between the blocks.</li>
+        <li><strong>Facade language:</strong> exposed brick, punched openings, recessed balconies and sun-shading brise-soleil.</li>
+        <li><strong>Shared circulation:</strong> open breezeways and balconies form social circulation spaces rather than fully enclosed corridors.</li>
+        <li><strong>Campus setting:</strong> the university hall profile describes a lake on the north side of the hall.</li>
+      </ul>
+      <p><strong>Model note:</strong> these are source-documented architectural characteristics; individual dimensions and façade repetitions in the 3D model remain approximate until calibrated against measured drawings or a verified survey.</p>
+      <div class="mmh-sources">
+        <a href="https://www.juniv.ac.bd/hall/meer-mosharraf-hossain-hall" target="_blank" rel="noopener">Official JU hall profile</a>
+        <a href="https://cris.brighton.ac.uk/ws/files/56421860/Design_and_Modernity_Final_PDF_2022.pdf#page=81" target="_blank" rel="noopener">Architectural study (PDF)</a>
+      </div>`;
+    panel.appendChild(section);
+  };
+  new MutationObserver(addMMHProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addMMHProfile();
+})();
+</script>
 </body>
 </html>
