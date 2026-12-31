@@ -5435,6 +5435,54 @@ requestAnimationFrame(draw);
 })();
 </script>
 
+
+<style>
+.begum-sufia-kamal-evidence-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.begum-sufia-kamal-evidence-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.begum-sufia-kamal-evidence-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.begum-sufia-kamal-evidence-profile ul{margin:0 0 9px;padding-left:17px}
+.begum-sufia-kamal-evidence-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.begum-sufia-kamal-evidence-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+ const panel=document.getElementById('info-content');
+ if(!panel)return;
+ const addProfile=()=>{
+  const title=panel.querySelector('.info-title');
+  if(!title)return;
+  const key=title.textContent.trim().toLowerCase().replace(/[^a-z]/g,'');
+  if(key!=='begumsufiakamalhall')return;
+  if(panel.querySelector('.begum-sufia-kamal-evidence-profile'))return;
+  const section=document.createElement('section');
+  section.className='begum-sufia-kamal-evidence-profile';
+  section.innerHTML=`
+   <h3>Institutional history, namesake & building evidence · Begum Sufia Kamal Hall</h3>
+   <p>Begum Sufia Kamal Hall (বেগম সুফিয়া কামাল হল) is a female student residence at Jahangirnagar University, Savar. The university's current hall portal records its establishment in 2012 and describes its role within the fully residential campus.</p>
+   <ul>
+    <li><strong>Established:</strong> 2012, according to the current JU Development portal.</li>
+    <li><strong>Residential role:</strong> female student accommodation within JU's hall system.</li>
+    <li><strong>Namesake:</strong> Begum Sufia Kamal, the renowned Bangladeshi poet and cultural figure.</li>
+    <li><strong>Building height:</strong> JU's legacy hall page describes a five-storey building. Treat this as a published description, not a current measured survey.</li>
+    <li><strong>Accommodation figures:</strong> the legacy JU page states 520 seats. The newer Development portal displays 750 rooms but leaves seats and residential-student figures blank. These are different portal fields and must not be merged into a single capacity claim.</li>
+    <li><strong>Facilities disclosure:</strong> the current facilities page says no specialized facilities are listed yet. This is a website publication status, not evidence that the physical hall has no facilities.</li>
+    <li><strong>Current directory contact:</strong> the Development portal lists Reza Mohammad Arif as Provost and reza.arif@juniv.edu. Personnel and contact details can change.</li>
+    <li><strong>Official location:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+   </ul>
+   <p><strong>3D verification boundary:</strong> the official pages reviewed do not provide a measured footprint, floor plan, elevations, floor-to-floor heights, structural grid, façade bay spacing, window schedule, stair/lift-core positions, roof dimensions or verified orientation. Preserve the existing map footprint and coordinates. Do not treat the published five-storey description as proof that the current mesh has accurate floor heights or architectural detailing. Improve geometry only from dated, identifiable photographs, measured drawings or a site survey.</p>
+   <div class="profile-sources">
+    <a href="https://www.development.juniv.edu/campus-life/halls/begum-sufia-kamal-hall/about" target="_blank" rel="noopener">JU · About & history</a>
+    <a href="https://www.development.juniv.edu/campus-life/halls/begum-sufia-kamal-hall/facilities" target="_blank" rel="noopener">JU · Facilities publication status</a>
+    <a href="https://www.development.juniv.edu/campus-life/halls/begum-sufia-kamal-hall/contact" target="_blank" rel="noopener">JU · Contact & location</a>
+    <a href="https://www.juniv.ac.bd/hall/begum-sufia-kamal-hall" target="_blank" rel="noopener">JU · Legacy hall profile and five-storey / 520-seat description</a>
+   </div>`;
+  panel.appendChild(section);
+ };
+ new MutationObserver(addProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+ addProfile();
+})();
+</script>
+
 </body>
 </html>
 
