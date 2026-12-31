@@ -5483,6 +5483,57 @@ requestAnimationFrame(draw);
 })();
 </script>
 
+
+<!-- July 24 Jagoroni Hall: evidence-based institutional and modelling record -->
+<style>
+.july-24-jagoroni-hall-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.july-24-jagoroni-hall-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.july-24-jagoroni-hall-profile p,.july-24-jagoroni-hall-profile li{font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.july-24-jagoroni-hall-profile ul{margin:0 0 9px;padding-left:17px}
+.july-24-jagoroni-hall-profile li{margin:4px 0}
+.july-24-jagoroni-hall-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:11px}
+.july-24-jagoroni-hall-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=> {
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addJuly24JagoroniProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(key!=='july24jagoronihall')return;
+    if(panel.querySelector('.july-24-jagoroni-hall-profile'))return;
+    const section=document.createElement('section');
+    section.className='july-24-jagoroni-hall-profile';
+    section.innerHTML=`
+      <h3>Institutional history, residential record & 3D evidence · July 24 Jagoroni Hall</h3>
+      <p><strong>Official name:</strong> July 24 Jagoroni Hall (জুলাই ২৪ জাগরণী হল), a female student residence at Jahangirnagar University, Savar, Dhaka.</p>
+      <ul>
+        <li><strong>Established:</strong> 2014, according to the current JU Development portal.</li>
+        <li><strong>Previous name:</strong> Sheikh Hasina Hall. JU's syndicate approved the current name in December 2025 as part of a four-hall renaming decision.</li>
+        <li><strong>Published room inventory:</strong> 800 rooms on the current JU Development portal. The portal does not publish a seat-capacity figure for this hall; room count is not the same as beds or student capacity.</li>
+        <li><strong>Residential role:</strong> female student accommodation within JU's fully residential campus.</li>
+        <li><strong>Provost directory:</strong> Muhammad Tareq Chowdhury, Department of Philosophy, is listed as provost on the current JU hall page. Directory appointments may change.</li>
+        <li><strong>Published contact:</strong> tareq.chowdhury@juniv.edu · +880 1716-674752, as displayed by the JU Development portal.</li>
+        <li><strong>Facilities publication:</strong> the current portal says hall facilities information will appear once published. This is a directory-data gap, not evidence that the physical hall lacks facilities.</li>
+        <li><strong>Official address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+      </ul>
+      <p><strong>3D accuracy boundary:</strong> the official pages reviewed do not publish a measured footprint, floor count, floor-to-floor heights, floor plans, elevations, structural grid, façade dimensions, window schedule, stair/lift-core positions or roof geometry. The 800-room figure cannot be used to infer the building's dimensions or storey count. Preserve the existing map footprint and coordinates; do not fabricate architectural details. Refine the mesh only from identifiable dated photographs, authoritative drawings or a measured site survey, and label unverified proportions as approximate.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/july-24-jagoroni-hall" target="_blank" rel="noopener">JU Development · Hall history, room inventory and provost contact</a>
+        <a href="https://juniv.edu/hall/july-24-jagoroni-hall" target="_blank" rel="noopener">JU · Official hall directory</a>
+        <a href="https://en.prothomalo.com/bangladesh/2lvu14sblm" target="_blank" rel="noopener">Prothom Alo · December 2025 hall-renaming decision</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addJuly24JagoroniProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addJuly24JagoroniProfile();
+})();
+</script>
+
 </body>
 </html>
 
