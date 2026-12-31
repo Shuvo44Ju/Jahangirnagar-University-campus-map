@@ -5585,3 +5585,57 @@ requestAnimationFrame(draw);
   addFazilatunnesaProfile();
 })();
 </script>
+
+
+<style>
+.taramon-bibi-hall-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.taramon-bibi-hall-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.taramon-bibi-hall-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.taramon-bibi-hall-profile ul{margin:0 0 9px;padding-left:17px}
+.taramon-bibi-hall-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.taramon-bibi-hall-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.taramon-bibi-hall-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addTaramonBibiProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const raw=title.textContent.trim().toLowerCase();
+    const key=raw.replace(/[^a-z]/g,'');
+    const isTarget=key.includes('taramonbibi')||raw.includes('তারামন বিবি');
+    if(!isTarget)return;
+    if(panel.querySelector('.taramon-bibi-hall-profile'))return;
+    const section=document.createElement('section');
+    section.className='taramon-bibi-hall-profile';
+    section.innerHTML=`
+      <h3>Institutional, operational & architectural record · Bir Protik Taramon Bibi Hall</h3>
+      <p><strong>Official name:</strong> Bir Protik Taramon Bibi Hall (বীর প্রতীক তারামন বিবি হল), a women's residential hall of Jahangirnagar University. The name honours Bir Protik Taramon Bibi, a decorated freedom fighter of Bangladesh's Liberation War.</p>
+      <ul>
+        <li><strong>Established:</strong> 2022, according to the current JU hall history page.</li>
+        <li><strong>Construction handover:</strong> keys to the newly built hall were handed over on 15 July 2024, according to the university's Sustainability Office.</li>
+        <li><strong>Operations began:</strong> 16 October 2024. This is the reported operational start date, distinct from the 2022 establishment year.</li>
+        <li><strong>Published room count:</strong> 900 rooms on the current official hall portal. The portal does not publish a confirmed seat capacity; room count must not be presented as the number of beds or students.</li>
+        <li><strong>Residential function:</strong> female student accommodation within JU's fully residential campus.</li>
+        <li><strong>Provost:</strong> the current hall portal lists Dr. Abeda Sultana. Personnel listings can change and should be checked with the Hall Office before operational use.</li>
+        <li><strong>Contact:</strong> +880 1732-602259; abedamathju@juniv.edu, as published on the current hall portal.</li>
+        <li><strong>Facilities:</strong> the official facilities page currently says no facilities have been listed yet. No unverified library, dining, recreation, medical or service inventory is asserted here.</li>
+      </ul>
+      <p><strong>Architectural verification boundary:</strong> public official pages reviewed do not provide a measured floor plan, elevation, section, surveyed footprint dimensions, floor count, floor-to-floor heights, structural grid, façade bay spacing, window schedule, stair geometry or roof survey. Keep the existing map footprint and coordinates unchanged. Do not infer exact building dimensions or façade details from room count or aerial appearance; mark any visually estimated geometry as approximate until verified from drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/bir-protik-taramon-bibi-hall/about" target="_blank" rel="noopener">JU · Official hall history and current room count</a>
+        <a href="https://sustainability.juniv.edu/events/bir-protik-taramon-bibi-hall-begins-operations" target="_blank" rel="noopener">JU Sustainability Office · Operations began, 16 Oct 2024</a>
+        <a href="https://sustainability.juniv.edu/events/keys-handed-over-for-two-new-residential-halls" target="_blank" rel="noopener">JU Sustainability Office · Construction handover, 15 Jul 2024</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/bir-protik-taramon-bibi-hall/facilities" target="_blank" rel="noopener">JU · Official facilities page</a>
+        <a href="https://juniv.edu/hall/bir-protik-taramon-bibi-hall" target="_blank" rel="noopener">JU · Hall directory and Provost listing</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addTaramonBibiProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addTaramonBibiProfile();
+})();
+</script>
