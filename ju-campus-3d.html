@@ -5384,6 +5384,57 @@ requestAnimationFrame(draw);
 })();
 </script>
 
+
+<style>
+.jahanara-imam-detailed-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.jahanara-imam-detailed-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.jahanara-imam-detailed-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.jahanara-imam-detailed-profile ul{margin:0 0 9px;padding-left:17px}
+.jahanara-imam-detailed-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.jahanara-imam-detailed-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.jahanara-imam-detailed-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addJahanaraImamProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const raw=title.textContent.trim().toLowerCase();
+    const key=raw.replace(/[^a-z]/g,'');
+    if(key!=='jahanaraimamhall'&&!raw.includes('জাহানারা ইমাম হল'))return;
+    if(panel.querySelector('.jahanara-imam-detailed-profile'))return;
+    const section=document.createElement('section');
+    section.className='jahanara-imam-detailed-profile';
+    section.innerHTML=`
+      <h3>Institutional, namesake & architectural record · Jahanara Imam Hall</h3>
+      <p><strong>Jahanara Imam Hall (জাহানারা ইমাম হল)</strong> is a women's residential hall of Jahangirnagar University. It is named after Jahanara Imam, the Bangladeshi writer and social activist widely remembered for documenting the 1971 Liberation War and for her public role in the movement demanding justice for war crimes.</p>
+      <ul>
+        <li><strong>Hall category:</strong> female student residence, confirmed by JU's official student-accommodation directory.</li>
+        <li><strong>Campus address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+        <li><strong>Official contact:</strong> m.rahman@juniv.edu; +880-2224491045-51, as displayed on the current JU hall contact page.</li>
+        <li><strong>Published administration:</strong> JU's current hall page lists Professor Dr M Mahbubur Rahman as Provost. Personnel details can change; the live official page should be treated as authoritative for current use.</li>
+        <li><strong>Facilities disclosure:</strong> the current official facilities page says no hall-specific facilities are listed yet. This is a website publication status, not proof that the hall has no physical facilities.</li>
+        <li><strong>Historical data status:</strong> the official hall pages reviewed for this update do not state a verified establishment year, current seat capacity, room count or a dated construction chronology. These values are intentionally left unpublished here rather than estimated.</li>
+      </ul>
+      <p><strong>3D building verification:</strong> the reviewed official sources do not provide a measured footprint, floor plan, elevations, sections, floor count, floor-to-floor heights, structural grid, façade dimensions, window schedule, stair/lift positions or roof details. Do not derive exact dimensions from the hall name, residential capacity or a distant aerial image. Preserve the existing map coordinates and footprint; improve the model only when a dated, identifiable photograph, authoritative building drawing, reliable geospatial footprint or on-site measurement supports the change. Any visually inferred detail must be explicitly labelled approximate.</p>
+      <div class="profile-sources">
+        <a href="https://juniv.ac.bd/hall/jahanara-imam-hall" target="_blank" rel="noopener">Official JU · Jahanara Imam Hall profile</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/jahanara-imam-hall/contact" target="_blank" rel="noopener">Official JU · Contact and campus location</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/jahanara-imam-hall/facilities" target="_blank" rel="noopener">Official JU · Facilities publication status</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/jahanara-imam-hall/administration" target="_blank" rel="noopener">Official JU · Hall administration</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">Official JU · Student accommodation system</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addJahanaraImamProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addJahanaraImamProfile();
+})();
+</script>
+
 </body>
 </html>
 
