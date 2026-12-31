@@ -5639,3 +5639,54 @@ requestAnimationFrame(draw);
   addTaramonBibiProfile();
 })();
 </script>
+
+
+<style>
+.begum-khaleda-zia-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.begum-khaleda-zia-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.begum-khaleda-zia-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.begum-khaleda-zia-profile ul{margin:0 0 9px;padding-left:17px}
+.begum-khaleda-zia-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.begum-khaleda-zia-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.begum-khaleda-zia-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addBegumKhaledaZiaProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['begumkhaledaziahall','begumkhaledazia'].includes(key))return;
+    if(panel.querySelector('.begum-khaleda-zia-profile'))return;
+    const section=document.createElement('section');
+    section.className='begum-khaleda-zia-profile';
+    section.innerHTML=`
+      <h3>Institutional, historical & architectural record · Begum Khaleda Zia Hall</h3>
+      <p><strong>Official name:</strong> Begum Khaleda Zia Hall (বেগম খালেদা জিয়া হল), a female student residential hall of Jahangirnagar University at Savar, Dhaka. The hall is named after former Prime Minister Begum Khaleda Zia.</p>
+      <ul>
+        <li><strong>Historical establishment:</strong> contemporary reporting states that the hall was established during the 2001–2006 BNP-led government and opened during the 2007–2008 caretaker-government period. The source does not specify a precise opening date; none is inferred here.</li>
+        <li><strong>Residential role:</strong> female student accommodation within JU's fully residential campus. JU's student-accommodation directory lists the hall among its female halls.</li>
+        <li><strong>Published room inventory:</strong> the current JU hall portal displays 750 rooms. This is a room count, not a verified number of beds, seats or current residents.</li>
+        <li><strong>Seat capacity:</strong> the current portal does not publish a seat figure. No capacity is estimated from the room count.</li>
+        <li><strong>Current provost listing:</strong> JU's current hall portal names Dr. Md. Manzoor Elahee, Department of Philosophy. Staff assignments can change and should be rechecked with the Hall Office before operational use.</li>
+        <li><strong>Published facilities:</strong> the current hall facilities page says that no facilities have been listed yet. This is a gap in the published web record, not evidence that the physical hall has no facilities.</li>
+        <li><strong>Administrative contact:</strong> the current JU portal lists melahee@juniv.edu and the campus PABX +880-2224491045-51.</li>
+      </ul>
+      <p><strong>Architectural evidence boundary:</strong> the public sources reviewed do not provide a measured floor plan, elevation, section, verified footprint dimensions, storey count, floor-to-floor heights, structural grid, façade-bay spacing, window schedule, stair geometry or roof survey for this hall. The 3D map must retain its existing footprint and coordinates in this profile-only update. Do not infer exact geometry, façade details or building height from the hall's room count or its historic opening period. Any geometry estimated from imagery must be separately labelled approximate until checked against dated photographs, authoritative drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/begum-khaleda-zia-hall" target="_blank" rel="noopener">JU · Current hall portal, room count and provost</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/begum-khaleda-zia-hall/facilities" target="_blank" rel="noopener">JU · Published facilities status</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/begum-khaleda-zia-hall/contact" target="_blank" rel="noopener">JU · Hall contact and campus location</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">JU · Student accommodation directory</a>
+        <a href="https://bdnews24.com/bangladesh/ju-brings-hasina-khaleda-together" target="_blank" rel="noopener">bdnews24 · Establishment and opening-period history, 13 Jun 2014</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addBegumKhaledaZiaProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addBegumKhaledaZiaProfile();
+})();
+</script>
