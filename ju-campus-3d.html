@@ -5791,3 +5791,56 @@ requestAnimationFrame(draw);
   addShaheedSalamBarkatProfile();
 })();
 </script>
+
+
+<style>
+.mir-mosharraf-hossain-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.mir-mosharraf-hossain-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.mir-mosharraf-hossain-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.mir-mosharraf-hossain-profile ul{margin:0 0 9px;padding-left:17px}
+.mir-mosharraf-hossain-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.mir-mosharraf-hossain-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.mir-mosharraf-hossain-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addMirMosharrafHossainProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!['mirmosharrafhossainhall','mirmosharrafhossain'].includes(key))return;
+    if(panel.querySelector('.mir-mosharraf-hossain-profile'))return;
+    const section=document.createElement('section');
+    section.className='mir-mosharraf-hossain-profile';
+    section.innerHTML=`
+      <h3>Institutional, architectural & residential record · Mir Mosharraf Hossain Hall</h3>
+      <p><strong>Official name:</strong> Mir Mosharraf Hossain Hall (মীর মশাররফ হোসেন হল), a male residential hall of Jahangirnagar University, Savar, Dhaka. It is named after Bengali novelist and playwright Mir Mosharraf Hossain, author of <em>Bishad Sindhu</em>.</p>
+      <ul>
+        <li><strong>Inauguration:</strong> 1973, according to the university's official hall history. Administrative operations began on 14 December 1973; students began residing there in January–February 1974. These are three distinct milestones, not interchangeable dates.</li>
+        <li><strong>Naming history:</strong> the Syndicate approved the name Mir Mosharraf Hossain Hall on 14 April 1978. The spelling was revised by a later Syndicate decision on 3 September 1998.</li>
+        <li><strong>Architectural authorship:</strong> the official university account attributes the hall's design to architect Muzharul Islam. It describes a distinctive butterfly-inspired composition with two wings/blocks and triangular internal courtyards containing gardens.</li>
+        <li><strong>Site area:</strong> 2.81 acres, as stated in the official university hall profile.</li>
+        <li><strong>Published room inventory:</strong> 490 rooms in total: 264 single-seat rooms and 226 double-seat rooms. The same official profile says 485 rooms are allocated to students; the remaining five are identified as two shops, one salon, one laundry and one guest room.</li>
+        <li><strong>Published residential count:</strong> the official profile reports 1,855 students. This is a figure published on the university page, not a live occupancy count or independently verified current census.</li>
+        <li><strong>Documented facilities:</strong> the university profile lists two dining spaces, two canteens, an auditorium, a mosque, a library, a computer room and Wi-Fi provision on each floor. It also describes a lake beside the north side of the hall.</li>
+        <li><strong>Current directory Provost:</strong> the current JU hall portal lists Dr. Md Mahmudur Rahman, Department of Public Administration. Contact details shown by the hall portal are +880 1911-291218 and mahmud509@yahoo.com. Personnel and contact details can change; verify with the Hall Office before operational use.</li>
+        <li><strong>Campus identity:</strong> the hall is associated with the university's Gate No. 2, also known as the second gate in the official history.</li>
+      </ul>
+      <p><strong>3D modelling and evidence rule:</strong> preserve the existing map coordinates and footprint in this profile-only update. The butterfly-inspired plan form and twin-wing arrangement are documented design characteristics, but this text does not supply a surveyed dimensioned plan, elevations, floor-to-floor heights, structural grid, façade bay spacing, window schedule or roof geometry. Do not invent these measurements or reconstruct exact façade details from the concept description. Any geometry estimated from imagery must remain explicitly approximate until checked against original drawings or a measured site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.juniv.ac.bd/hall/meer-mosharraf-hossain-hall" target="_blank" rel="noopener">JU · Official hall history, architecture, room inventory and facilities</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/mir-mosharraf-hossain-hall/administration" target="_blank" rel="noopener">JU · Current hall administration and Provost directory</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/mir-mosharraf-hossain-hall/facilities" target="_blank" rel="noopener">JU · Published facilities status</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/mir-mosharraf-hossain-hall/contact" target="_blank" rel="noopener">JU · Official contact and campus location</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">JU · Student accommodation directory</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addMirMosharrafHossainProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addMirMosharrafHossainProfile();
+})();
+</script>
