@@ -5143,7 +5143,7 @@ requestAnimationFrame(draw);
   if(!panel)return;
   const addAlBeruniProfile=()=>{
     const title=panel.querySelector('.info-title');
-    if(!title||!/^al[\\s-]*beruni\\s+hall$/i.test(title.textContent.trim()))return;
+    if(!title||title.textContent.trim().toLowerCase().replace(/[^a-z]/g,'')!=='alberunihall')return;
     if(panel.querySelector('.alberuni-heritage-card'))return;
     const section=document.createElement('section');
     section.className='alberuni-heritage-card';
