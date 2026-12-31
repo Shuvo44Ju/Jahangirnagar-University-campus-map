@@ -6237,3 +6237,64 @@ requestAnimationFrame(draw);
   addAlBeruniHallProfile();
 })();
 </script>
+
+<style>
+.sher-e-bangla-fazlul-haq-evidence-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.sher-e-bangla-fazlul-haq-evidence-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.sher-e-bangla-fazlul-haq-evidence-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.sher-e-bangla-fazlul-haq-evidence-profile ul{margin:0 0 9px;padding-left:17px}
+.sher-e-bangla-fazlul-haq-evidence-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.sher-e-bangla-fazlul-haq-evidence-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.sher-e-bangla-fazlul-haq-evidence-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addSherEBanglaFazlulHaqProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const raw=title.textContent.trim().toLowerCase();
+    const key=raw.replace(/[^a-z0-9]/g,'');
+    const aliases=[
+      'sher e bangla a k fazlul haq hall',
+      'sher-e-bangla a. k. fazlul haq hall',
+      'sher-e-bangla a k fazlul huq hall',
+      'bangabandhu sheikh mujibur rahman hall'
+    ];
+    const normalized=raw.replace(/[^a-z0-9]+/g,' ').trim();
+    if(!key.includes('sherbangla')&&!key.includes('fazlulhaq')&&!key.includes('fazlulhuq')&&!key.includes('bangabandhusheikhmujiburrahman'))return;
+    if(panel.querySelector('.sher-e-bangla-fazlul-haq-evidence-profile'))return;
+    const section=document.createElement('section');
+    section.className='sher-e-bangla-fazlul-haq-evidence-profile';
+    section.innerHTML=`
+      <h3>Institutional history, namesake & evidence record · Sher-e-Bangla A. K. Fazlul Haq Hall</h3>
+      <p><strong>Current official name:</strong> Sher-e-Bangla A. K. Fazlul Haq Hall (শেরে বাংলা এ. কে. ফজলুল হক হল). The hall was formerly named Bangabandhu Sheikh Mujibur Rahman Hall. JU's Syndicate approved the renaming at its meeting on 4 December 2025; the university's acting registrar confirmed it publicly on 5 December 2025. The former name is retained as a historical search alias only.</p>
+      <ul>
+        <li><strong>Established:</strong> 2005, according to the current JU Development portal's hall history record.</li>
+        <li><strong>Residential role:</strong> a male student residential hall in Jahangirnagar University's fully residential campus at Savar, Dhaka.</li>
+        <li><strong>Published legacy figures:</strong> an older JU hall page reports 188 rooms, 750 seats and 720 residential students. These are page-published figures, not a live occupancy audit.</li>
+        <li><strong>Newer portal figures:</strong> JU's Development portal displays 750 rooms but leaves seat and residential-student figures blank. This conflicts with the older page's 188-room figure. The two records are preserved as a source discrepancy; they must not be silently combined or treated as verified current capacity.</li>
+        <li><strong>Current Provost listing:</strong> Professor Dr. Md. Nazrul Islam Prantique, Department of Geography & Environment, as listed on the current official hall directory. Personnel assignments can change.</li>
+        <li><strong>Published residential support:</strong> the Provost's official message describes a large reading room and a dedicated cultural/social space named “Sristidhara” (সৃষ্টিধারা). It also discusses safe food, drinking water, cleanliness, sports and co-curricular activities as hall priorities. These statements are not a verified room-by-room facilities audit.</li>
+        <li><strong>Warden and tutor directory:</strong> the official hall history page names two wardens and three house tutors. The separate administration page currently displays zero tutors and zero support staff. This is a directory inconsistency, not proof that the hall has no residential staff.</li>
+        <li><strong>Namesake:</strong> Sher-e-Bangla A. K. Fazlul Huq, the Bengali statesman popularly known as Sher-e-Bangla.</li>
+        <li><strong>Official location:</strong> Jahangirnagar University Campus, Savar, Dhaka-1342, Bangladesh.</li>
+      </ul>
+      <p><strong>3D architectural verification boundary:</strong> the official sources reviewed do not publish a measured footprint, floor plan, elevations, sections, storey count, floor-to-floor heights, structural grid, façade dimensions, window schedule, stair/lift-core positions or roof survey. Do not infer the building's exact geometry from its room count, establishment year or the older hall name. Preserve the existing map coordinates and footprint; mark any visually inferred massing or façade detail as approximate until checked against dated photographs, authoritative drawings, reliable geospatial footprints or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://www.development.juniv.edu/campus-life/halls/sher-e-bangla-a-k-fazlul-haq-hall/about" target="_blank" rel="noopener">JU · Official hall history, published rooms/seats and Provost</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/sher-e-bangla-a-k-fazlul-haq-hall" target="_blank" rel="noopener">JU · Current hall portal and room listing</a>
+        <a href="https://www.development.juniv.edu/campus-life/halls/sher-e-bangla-a-k-fazlul-haq-hall/administration" target="_blank" rel="noopener">JU · Administration directory</a>
+        <a href="https://juniv.ac.bd/hall/a-k-fazlul-haque-hall" target="_blank" rel="noopener">JU · Official hall page and Provost's message</a>
+        <a href="https://www.bssnews.net/news/338942" target="_blank" rel="noopener">BSS · Syndicate-approved hall renaming, 5 Dec 2025</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addSherEBanglaFazlulHaqProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addSherEBanglaFazlulHaqProfile();
+})();
+</script>
+
