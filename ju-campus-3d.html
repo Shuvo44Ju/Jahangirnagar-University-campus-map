@@ -5844,3 +5844,50 @@ requestAnimationFrame(draw);
   addMirMosharrafHossainProfile();
 })();
 </script>
+
+
+<style>
+.begum-sufia-kamal-heritage-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.begum-sufia-kamal-heritage-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.begum-sufia-kamal-heritage-profile p{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.begum-sufia-kamal-heritage-profile ul{margin:0 0 9px;padding-left:17px}
+.begum-sufia-kamal-heritage-profile li{margin:4px 0;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.begum-sufia-kamal-heritage-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;font-size:11px}
+.begum-sufia-kamal-heritage-profile a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addBegumSufiaKamalProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z]/g,'');
+    if(key!=='begumsufiakamalhall')return;
+    if(panel.querySelector('.begum-sufia-kamal-heritage-profile'))return;
+    const section=document.createElement('section');
+    section.className='begum-sufia-kamal-heritage-profile';
+    section.innerHTML=`
+      <h3>Institutional, residential & architectural record · Begum Sufia Kamal Hall</h3>
+      <p>Begum Sufia Kamal Hall is a female student residence at Jahangirnagar University, Savar. The university's official hall portal identifies it as one of the largest women's halls on campus and records a five-storey building with accommodation for 520 students.</p>
+      <ul>
+        <li><strong>Established:</strong> 2012, as stated in the university's current hall information portal.</li>
+        <li><strong>Building height:</strong> five storeys, according to the university's official hall profile. This is a published description, not an independent measured survey.</li>
+        <li><strong>Published accommodation:</strong> the main JU hall page states 520 seats. A separate development-portal page displays 750 rooms; because these are different measures and the portals do not reconcile them, the figures should not be treated as interchangeable or as verified current occupancy.</li>
+        <li><strong>Residential role:</strong> accommodates female students from different academic departments within JU's fully residential campus system.</li>
+        <li><strong>Administration:</strong> the official hall portal lists a Provost and hall-level administration. Names and contact details may change, so consult the live official page for current personnel.</li>
+        <li><strong>Campus address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+      </ul>
+      <p><strong>3D accuracy boundary:</strong> the official public profile confirms the five-storey description but does not provide a measured floor plan, elevations, sections, structural drawings or a verified building footprint. Exact length, width, floor-to-floor heights, wing arrangement, façade bay spacing, window modules, stair/lift locations, roof geometry, orientation and later extensions remain unverified. Do not infer these from the storey count or create new geometry from assumptions. Keep the existing campus model geometry unchanged until it can be checked against dated photographs, reliable footprint data or measured drawings.</p>
+      <div class="profile-sources">
+        <a href="https://www.juniv.edu/hall/begum-sufia-kamal-hall" target="_blank" rel="noopener">Official JU · Hall profile and published five-storey / 520-seat details</a>
+        <a href="https://development.juniv.edu/campus-life/halls/begum-sufia-kamal-hall/about" target="_blank" rel="noopener">Official JU · About, history and hall overview</a>
+        <a href="https://development.juniv.edu/campus-life/halls/begum-sufia-kamal-hall/contact" target="_blank" rel="noopener">Official JU · Contact and campus location</a>
+        <a href="https://www.juniv.edu/facility/134" target="_blank" rel="noopener">Official JU · Student accommodation system</a>
+      </div>`;
+    panel.appendChild(section);
+  };
+  new MutationObserver(addBegumSufiaKamalProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addBegumSufiaKamalProfile();
+})();
+</script>
