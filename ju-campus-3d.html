@@ -6298,3 +6298,53 @@ requestAnimationFrame(draw);
 })();
 </script>
 
+
+<!-- Bishwakabi Rabindranath Tagore Hall: verified institutional profile -->
+<style>
+.bishwakabi-rabindranath-tagore-profile{margin:12px 0 4px;padding:12px;border:1px solid var(--panel-border);border-radius:10px;background:var(--chip-bg)}
+.bishwakabi-rabindranath-tagore-profile h3{margin:0 0 8px;font-size:13px;color:var(--text-primary)}
+.bishwakabi-rabindranath-tagore-profile p,.bishwakabi-rabindranath-tagore-profile li{font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.bishwakabi-rabindranath-tagore-profile ul{margin:0 0 9px;padding-left:17px}
+.bishwakabi-rabindranath-tagore-profile li{margin:4px 0}
+.bishwakabi-rabindranath-tagore-profile .profile-sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
+.bishwakabi-rabindranath-tagore-profile a{font-size:12px;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('info-content');
+  if(!panel)return;
+  const addBishwakabiRabindranathTagoreProfile=()=>{
+    const title=panel.querySelector('.info-title');
+    if(!title)return;
+    const key=title.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(key!=='bishwakabirabindranathtagorehall')return;
+    if(panel.querySelector('.bishwakabi-rabindranath-tagore-profile'))return;
+    const section=document.createElement('section');
+    section.className='bishwakabi-rabindranath-tagore-profile';
+    section.innerHTML=`
+      <h3>Institutional, literary heritage & residential record · Bishwakabi Rabindranath Tagore Hall</h3>
+      <p><strong>Official name:</strong> Bishwakabi Rabindranath Tagore Hall (বিশ্বকবি রবীন্দ্রনাথ ঠাকুর হল), Jahangirnagar University, Savar, Dhaka. The hall is named after Rabindranath Tagore, the Bengali poet, writer and Nobel laureate.</p>
+      <ul>
+        <li><strong>Residential classification:</strong> listed among JU's male residential halls in a Bangladesh Sangbad Sangstha report quoting the university's 2025 hall-zone directive. This is a dated institutional classification reference, not a current occupancy record.</li>
+        <li><strong>Current Provost directory:</strong> the JU hall portal lists Dr. Mohammad Safiqul Islam, Department of Economics, as Provost. Office-holder details can change; consult the live directory before operational use.</li>
+        <li><strong>Official contact:</strong> msafiqi2004@juniv.edu · +880 1712-047043, as published on the hall contact page.</li>
+        <li><strong>Facilities directory:</strong> the current online facilities page says no facilities are listed yet. This is a publication gap in the web directory and must not be interpreted as evidence that the physical hall has no facilities.</li>
+        <li><strong>History and capacity:</strong> the current hall pages reviewed do not publish a reliable establishment date, room inventory or seat-capacity figure. These fields are intentionally left unasserted rather than estimated.</li>
+        <li><strong>Official campus address:</strong> Jahangirnagar University Campus, Savar, Dhaka, Bangladesh.</li>
+      </ul>
+      <p><strong>3D architectural verification boundary:</strong> the official pages reviewed do not provide a measured site plan, verified footprint dimensions, floor count, elevations, sections, floor-to-floor heights, structural grid, façade-bay spacing, window schedule, stair/lift-core positions or roof geometry. Preserve the existing map coordinates and footprint. Do not infer dimensions or architectural features from the hall name, administrative record or room data from other buildings. Any massing or façade detail inferred from imagery must remain labelled approximate until checked against dated photographs, authoritative drawings or a site survey.</p>
+      <div class="profile-sources">
+        <a href="https://development.juniv.edu/hall/bishwakabi-rabindranath-tagore-hall" target="_blank" rel="noopener">JU · Official hall portal</a>
+        <a href="https://development.juniv.edu/campus-life/halls/bishwakabi-rabindranath-tagore-hall/administration" target="_blank" rel="noopener">JU · Provost and administration directory</a>
+        <a href="https://development.juniv.edu/campus-life/halls/bishwakabi-rabindranath-tagore-hall/facilities" target="_blank" rel="noopener">JU · Published facilities status</a>
+        <a href="https://development.juniv.edu/campus-life/halls/bishwakabi-rabindranath-tagore-hall/contact" target="_blank" rel="noopener">JU · Official contact and campus location</a>
+        <a href="https://www.bssnews.net/news/306342" target="_blank" rel="noopener">BSS · 2025 JU residential-zone notice reference</a>
+      </div>`;
+    const anchor=panel.querySelector('.info-actions')||panel.querySelector('.info-description')||panel.lastElementChild;
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(section,anchor.nextSibling);
+    else panel.appendChild(section);
+  };
+  new MutationObserver(addBishwakabiRabindranathTagoreProfile).observe(panel,{childList:true,subtree:true,characterData:true});
+  addBishwakabiRabindranathTagoreProfile();
+})();
+</script>
